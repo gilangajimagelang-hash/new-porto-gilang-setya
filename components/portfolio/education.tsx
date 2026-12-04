@@ -17,7 +17,7 @@ export function Education() {
         <SectionHeading
           index="04"
           eyebrow="PENDIDIKAN & PENGALAMAN"
-          title={<>Perjalanan <span className="text-gradient">sejauh ini.</span></>}
+          title={<>Riwayat &amp; <span className="text-gradient">Pengalaman.</span></>}
         />
 
         <div className="relative ml-3 md:mx-auto md:max-w-3xl">

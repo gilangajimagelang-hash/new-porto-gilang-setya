@@ -24,24 +24,32 @@ export function Navbar() {
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 24))
 
   useEffect(() => {
-    const handleScrollSpy = () => {
-      const scrollPosition = window.scrollY + 140
-      for (const item of navItems) {
-        const section = document.querySelector(item.href) as HTMLElement | null
-        if (section) {
-          const top = section.offsetTop
-          const height = section.offsetHeight
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveTab(item.href)
-            break
+    const sections = navItems
+      .map((item) => ({
+        href: item.href,
+        el: document.querySelector(item.href) as HTMLElement | null,
+      }))
+      .filter((entry): entry is { href: (typeof navItems)[number]['href']; el: HTMLElement } => Boolean(entry.el))
+
+    if (sections.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const match = sections.find((s) => s.el === entry.target)
+            if (match) setActiveTab(match.href)
           }
         }
-      }
+      },
+      { rootMargin: '-28% 0px -62% 0px', threshold: 0 },
+    )
+
+    for (const section of sections) {
+      observer.observe(section.el)
     }
 
-    handleScrollSpy()
-    window.addEventListener('scroll', handleScrollSpy, { passive: true })
-    return () => window.removeEventListener('scroll', handleScrollSpy)
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -76,11 +84,11 @@ export function Navbar() {
             'mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-6 sm:py-3',
             scrolled
               ? isDark
-                ? 'border border-white/12 bg-[#0b1120]/88 text-slate-100 shadow-[0_10px_36px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl'
-                : 'border border-slate-900/10 bg-white/90 text-slate-900 shadow-[0_8px_28px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl'
+                ? 'border border-white/12 bg-[#0b1120]/92 text-slate-100 shadow-[0_10px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md'
+                : 'border border-slate-900/10 bg-white/92 text-slate-900 shadow-[0_8px_24px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md'
               : isDark
-                ? 'border border-white/12 bg-[#0b1120]/78 text-slate-100 shadow-[0_8px_30px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl'
-                : 'border border-slate-900/10 bg-white/85 text-slate-900 shadow-[0_4px_20px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl',
+                ? 'border border-white/12 bg-[#0b1120]/84 text-slate-100 shadow-[0_8px_28px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md'
+                : 'border border-slate-900/10 bg-white/88 text-slate-900 shadow-[0_4px_18px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md',
           )}
         >
           {/* Logo */}
@@ -229,13 +237,13 @@ export function Navbar() {
               className={cn(
                 'mx-auto mt-2.5 max-w-6xl rounded-[22px] p-3.5 md:hidden',
                 isDark
-                  ? 'border border-white/12 bg-[#070d1a]/88 text-slate-100 shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl'
-                  : 'border border-slate-900/10 bg-white/92 text-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl',
+                  ? 'border border-white/12 bg-[#070d1a]/95 text-slate-100 shadow-[0_20px_48px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md'
+                  : 'border border-slate-900/10 bg-white/96 text-slate-900 shadow-[0_18px_44px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md',
               )}
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              initial={{ opacity: 0, y: -6, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -6, scale: 0.98 }}
+              transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
             >
               <ul className="grid grid-cols-2 gap-1.5">
                 {navItems.map((item) => {

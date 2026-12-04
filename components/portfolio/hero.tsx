@@ -4,25 +4,22 @@
 import {
   motion,
   AnimatePresence,
-  useScroll,
-  useTransform,
 } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { HeroVisual } from './hero-visual'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 const rotatingTexts = [
-  'HALO, SAYA GILANG SETYA ADJI.',
-  'MAHASISWA TEKNIK INFORMATIKA.',
-  'WEB DEVELOPER IN PROGRESS.',
-  'TERTARIK PADA DATABASE & UI/UX.',
-  'MEMBANGUN IDE MENJADI SOLUSI DIGITAL.',
+  'WEB & BACKEND DEVELOPER.',
+  'PERANCANG SISTEM BASIS DATA.',
+  'MEMBANGUN APLIKASI WEB RESPONSIF.',
+  'FOKUS PADA LOGIKA SERVER & UI/UX.',
+  'MENGUBAH KEBUTUHAN MENJADI SISTEM.',
 ]
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null)
   const [activeText, setActiveText] = useState(0)
 
   useEffect(() => {
@@ -33,19 +30,9 @@ export function Hero() {
     return () => window.clearInterval(interval)
   }, [])
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  })
-
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 55])
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, -35])
-  const fade = useTransform(scrollYProgress, [0, 0.85], [1, 0])
-
   return (
     <section
       id="home"
-      ref={ref}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-background px-5 pb-16 pt-28 text-foreground sm:px-6 lg:px-8 lg:pt-28"
     >
       {/* Background grid */}
@@ -55,42 +42,36 @@ export function Hero() {
       />
 
       <div
-        className="pointer-events-none absolute -right-40 -top-40 size-[30rem] rounded-full bg-blue-500/15 blur-[140px] dark:bg-cyan-500/15"
+        className="pointer-events-none absolute -right-32 -top-32 size-[32rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.16),transparent_68%)] dark:bg-[radial-gradient(circle,rgba(34,211,238,0.14),transparent_68%)]"
         aria-hidden="true"
       />
 
       <div
-        className="pointer-events-none absolute -bottom-40 -left-40 size-[28rem] rounded-full bg-sky-400/20 blur-[130px] dark:bg-indigo-500/15"
+        className="pointer-events-none absolute -bottom-32 -left-32 size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.16),transparent_68%)] dark:bg-[radial-gradient(circle,rgba(99,102,241,0.14),transparent_68%)]"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
         {/* SISI KIRI: PERKENALAN */}
-        <motion.div
-          style={{ y: textY, opacity: fade }}
-          className="relative z-10 order-1 text-center lg:text-left"
-        >
+        <div className="relative z-10 order-1 text-center lg:text-left">
           {/* Status */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease }}
+            transition={{ duration: 0.4, delay: 0.05, ease }}
             className="mb-5 flex justify-center sm:mb-6 lg:justify-start"
           >
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-blue-200/80 bg-white/85 px-3.5 py-2 text-[11px] font-medium tracking-wide text-blue-700 shadow-sm backdrop-blur-md dark:border-cyan-400/25 dark:bg-white/[0.04] dark:text-cyan-300 sm:px-4 sm:text-xs">
-              <span className="relative flex size-2 shrink-0">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-blue-500 opacity-45 dark:bg-cyan-400" />
-                <span className="relative size-2 rounded-full bg-blue-600 dark:bg-cyan-400" />
-              </span>
-              Terbuka untuk Kolaborasi dan Peluang Magang
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-blue-200/80 bg-white/90 px-3.5 py-2 text-[11px] font-medium tracking-wide text-blue-700 shadow-sm dark:border-cyan-400/25 dark:bg-white/[0.05] dark:text-cyan-300 sm:px-4 sm:text-xs">
+              <span className="size-2 shrink-0 rounded-full bg-blue-600 dark:bg-cyan-400" />
+              Web &amp; Backend Developer Portfolio
             </div>
           </motion.div>
 
           {/* Sapaan */}
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35, ease }}
+            transition={{ duration: 0.4, delay: 0.1, ease }}
             className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-600 dark:text-cyan-400 sm:mb-4 sm:text-xs"
           >
             WELCOME TO MY PORTFOLIO
@@ -108,10 +89,10 @@ export function Hero() {
               <AnimatePresence mode="wait">
                 <motion.p
                   key={activeText}
-                  initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -18, filter: 'blur(4px)' }}
-                  transition={{ duration: 0.5, ease }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.32, ease }}
                   className="text-gradient text-[clamp(1.2rem,3.6vw,2.25rem)] font-bold leading-snug tracking-[-0.03em]"
                 >
                   {rotatingTexts[activeText]}
@@ -122,9 +103,9 @@ export function Hero() {
 
           {/* Identitas */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.55, ease }}
+            transition={{ duration: 0.4, delay: 0.16, ease }}
             className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-700 dark:text-cyan-300/90 sm:text-xs lg:justify-start"
           >
             <span>Informatics Student</span>
@@ -136,22 +117,22 @@ export function Hero() {
 
           {/* Deskripsi */}
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.7, ease }}
+            transition={{ duration: 0.45, delay: 0.22, ease }}
             className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8 lg:mx-0"
           >
-            Saya Gilang Setya Adji, mahasiswa Teknik Informatika di STMIK Bina
-            Patria dengan fokus pada pengembangan website, sistem basis data,
-            dan desain antarmuka modern untuk menciptakan solusi digital yang
-            fungsional, responsif, dan berdampak.
+            Mahasiswa Teknik Informatika di STMIK Bina Patria dengan fokus pada
+            pengembangan aplikasi web, logika backend (PHP &amp; Node.js), serta
+            perancangan database relasional (MySQL &amp; PostgreSQL) yang
+            terstruktur dan siap digunakan.
           </motion.p>
 
           {/* Tombol aksi */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.85, ease }}
+            transition={{ duration: 0.45, delay: 0.28, ease }}
             className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start"
           >
             <a
@@ -164,7 +145,7 @@ export function Hero() {
 
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-slate-900/12 bg-white/85 px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500/40 hover:text-blue-600 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-100 dark:hover:border-cyan-400/50 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-slate-900/12 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500/40 hover:text-blue-600 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-cyan-400/50 dark:hover:bg-white/[0.09] dark:hover:text-cyan-300"
             >
               Hubungi Saya
             </a>
@@ -174,7 +155,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: 1 }}
+            transition={{ duration: 0.5, delay: 0.34 }}
             className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start"
           >
             {[
@@ -185,24 +166,23 @@ export function Hero() {
             ].map((item) => (
               <span
                 key={item}
-                className="rounded-lg border border-slate-900/10 bg-white/75 px-3 py-1.5 font-mono text-[9px] tracking-wider text-slate-600 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 sm:text-[10px]"
+                className="rounded-lg border border-slate-900/10 bg-white/85 px-3 py-1.5 font-mono text-[9px] tracking-wider text-slate-600 shadow-sm dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 sm:text-[10px]"
               >
                 {item}
               </span>
             ))}
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* SISI KANAN: KARTU IDENTITAS 3D */}
         <motion.div
-          style={{ y: visualY }}
-          initial={{ opacity: 0, scale: 0.94 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.35, ease }}
+          transition={{ duration: 0.55, delay: 0.15, ease }}
           className="relative order-2 mx-auto h-[370px] w-full max-w-[460px] sm:h-[450px] md:h-[500px] lg:h-[min(74svh,640px)] lg:max-w-none"
         >
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 size-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-400/20 blur-[100px] dark:bg-cyan-400/15"
+            className="pointer-events-none absolute left-1/2 top-1/2 size-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18),transparent_68%)] dark:bg-[radial-gradient(circle,rgba(34,211,238,0.14),transparent_68%)]"
             aria-hidden="true"
           />
 

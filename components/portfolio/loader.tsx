@@ -7,7 +7,7 @@ export function Loader() {
   const [visible, setVisible] = useState(true)
 
   useEffect(() => {
-    const id = window.setTimeout(() => setVisible(false), 1100)
+    const id = window.setTimeout(() => setVisible(false), 450)
     return () => window.clearTimeout(id)
   }, [])
 
@@ -19,14 +19,14 @@ export function Loader() {
           role="status"
           aria-label="Loading portfolio"
           className="fixed inset-0 z-[100] flex items-center justify-center bg-background"
-          exit={{ opacity: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } }}
         >
           <div className="flex flex-col items-center gap-5">
             <motion.span
               className="font-mono text-sm tracking-[0.5em] text-foreground"
-              initial={{ opacity: 0, letterSpacing: '0.2em' }}
+              initial={{ opacity: 0, letterSpacing: '0.25em' }}
               animate={{ opacity: 1, letterSpacing: '0.5em' }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.35 }}
             >
               GILANG
             </motion.span>
@@ -35,7 +35,7 @@ export function Loader() {
                 className="h-full bg-gradient-to-r from-primary via-neon to-violet"
                 initial={{ x: '-100%' }}
                 animate={{ x: '0%' }}
-                transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
+                transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
               />
             </div>
           </div>

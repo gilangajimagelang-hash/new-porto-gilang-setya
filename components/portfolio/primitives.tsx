@@ -8,15 +8,24 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
-
-import type { ReactNode, PointerEvent } from 'react'
+import { useSyncExternalStore, type ReactNode, type PointerEvent } from 'react'
 import { cn } from '@/lib/utils'
+
+function subscribeFinePointer(cb: () => void) {
+  const mq = window.matchMedia('(pointer: fine) and (min-width: 768px)')
+  mq.addEventListener('change', cb)
+  return () => mq.removeEventListener('change', cb)
+}
+
+function getFinePointer() {
+  return window.matchMedia('(pointer: fine) and (min-width: 768px)').matches
+}
 
 export function Reveal({
   children,
   delay = 0,
   className,
-  y = 24,
+  y = 12,
 }: {
   children: ReactNode
   delay?: number
@@ -24,6 +33,7 @@ export function Reveal({
   y?: number
 }) {
   const reduced = useReducedMotion()
+  const cappedDelay = reduced ? 0 : Math.min(delay, 0.14)
 
   return (
     <motion.div
@@ -40,11 +50,11 @@ export function Reveal({
       }
       viewport={{
         once: true,
-        margin: '-80px',
+        amount: 0.02,
       }}
       transition={{
-        duration: reduced ? 0.3 : 0.9,
-        delay: reduced ? 0 : delay,
+        duration: reduced ? 0.15 : 0.34,
+        delay: cappedDelay,
         ease: [0.22, 1, 0.36, 1],
       }}
     >
@@ -100,6 +110,12 @@ export function TiltCard({
   intensity?: number
 }) {
   const reduced = useReducedMotion()
+  const finePointer = useSyncExternalStore(
+    subscribeFinePointer,
+    getFinePointer,
+    () => false,
+  )
+  const interactive = finePointer && !reduced
 
   const px = useMotionValue(0.5)
   const py = useMotionValue(0.5)
@@ -143,7 +159,7 @@ export function TiltCard({
   )
 
   function handleMove(e: PointerEvent<HTMLDivElement>) {
-    if (reduced || e.pointerType !== 'mouse') return
+    if (!interactive || e.pointerType !== 'mouse') return
 
     const rect = e.currentTarget.getBoundingClientRect()
 
@@ -152,8 +168,17 @@ export function TiltCard({
   }
 
   function handleLeave() {
+    if (!interactive) return
     px.set(0.5)
     py.set(0.5)
+  }
+
+  if (!interactive) {
+    return (
+      <div className={cn('group relative h-full', className)}>
+        {children}
+      </div>
+    )
   }
 
   return (
@@ -161,15 +186,11 @@ export function TiltCard({
       <motion.div
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
-        style={
-          reduced
-            ? undefined
-            : {
-                rotateX,
-                rotateY,
-                transformStyle: 'preserve-3d',
-              }
-        }
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: 'preserve-3d',
+        }}
         className={cn('group relative h-full', className)}
       >
         <motion.div

@@ -44,10 +44,10 @@ const facts = [
   {
     icon: Target,
     number: '03',
-    label: 'TUJUAN',
-    title: 'Future Full-Stack Developer',
+    label: 'FOKUS PENGEMBANGAN',
+    title: 'Full-Stack Web & Database',
     description:
-      'Berkomitmen mengembangkan kemampuan Frontend dan Backend untuk membangun aplikasi yang fungsional, responsif, dan bermanfaat.',
+      'Terbiasa membangun sistem dari sisi Frontend, logika Backend, hingga perancangan skema database relasional yang terstruktur.',
   },
 ]
 
@@ -77,12 +77,12 @@ export function About() {
     >
       {/* Background decoration */}
       <div
-        className="pointer-events-none absolute -left-40 top-1/4 size-[28rem] rounded-full bg-blue-500/10 blur-[130px] dark:bg-cyan-500/10"
+        className="pointer-events-none absolute -left-32 top-1/4 size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.11),transparent_68%)] dark:bg-[radial-gradient(circle,rgba(34,211,238,0.1),transparent_68%)]"
         aria-hidden="true"
       />
 
       <div
-        className="pointer-events-none absolute -right-40 bottom-0 size-[28rem] rounded-full bg-sky-400/10 blur-[130px] dark:bg-indigo-500/10"
+        className="pointer-events-none absolute -right-32 bottom-0 size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.11),transparent_68%)] dark:bg-[radial-gradient(circle,rgba(99,102,241,0.1),transparent_68%)]"
         aria-hidden="true"
       />
 
@@ -102,7 +102,7 @@ export function About() {
           {/* PROFILE IMAGE */}
           <Reveal className="relative mx-auto w-full max-w-[360px] sm:max-w-[390px]">
             <div
-              className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-blue-500/20 via-sky-400/10 to-indigo-500/20 blur-2xl dark:from-cyan-400/15 dark:via-sky-500/10 dark:to-indigo-500/20"
+              className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle,rgba(59,130,246,0.18),transparent_70%)] dark:bg-[radial-gradient(circle,rgba(34,211,238,0.15),transparent_70%)]"
               aria-hidden="true"
             />
 
@@ -115,7 +115,6 @@ export function About() {
                   height={950}
                   className="aspect-[4/5] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                   sizes="(min-width: 1024px) 390px, 90vw"
-                  priority
                 />
 
                 {/* Photo overlay */}
@@ -228,7 +227,7 @@ export function About() {
                   {specialties.map((item) => (
                     <div
                       key={item.label}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-900/10 bg-white/80 px-3 py-2 text-xs font-medium text-foreground shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-cyan-400/40 dark:hover:text-cyan-300"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-900/10 bg-white/92 px-3 py-2 text-xs font-medium text-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-cyan-400/40 dark:hover:text-cyan-300"
                     >
                       <item.icon className="size-4 text-primary" />
                       {item.label}
@@ -299,18 +298,16 @@ export function About() {
         @keyframes aboutFadeIn {
           from {
             opacity: 0;
-            transform: translateY(12px);
-            filter: blur(5px);
+            transform: translateY(10px);
           }
           to {
             opacity: 1;
             transform: translateY(0);
-            filter: blur(0);
           }
         }
 
         .about-rotating-text {
-          animation: aboutFadeIn 0.7s ease both;
+          animation: aboutFadeIn 0.4s ease both;
         }
 
         @media (prefers-reduced-motion: reduce) {

@@ -116,7 +116,7 @@ function subscribeCompact(cb: () => void) {
 
 function FloatingTechElements({ compact }: { compact: boolean }) {
   const chipClass =
-    'border border-slate-900/10 bg-white/85 shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/12 dark:bg-[#0c1428]/80 dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
+    'border border-slate-900/10 bg-white/92 shadow-[0_8px_24px_rgba(15,23,42,0.08)] dark:border-white/12 dark:bg-[#0c1428]/92 dark:shadow-[0_10px_26px_rgba(0,0,0,0.4)] md:backdrop-blur-md'
 
   return (
     <div
@@ -130,7 +130,7 @@ function FloatingTechElements({ compact }: { compact: boolean }) {
       <div className="absolute left-1/2 top-1/2 aspect-square w-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-sky-300/50 dark:border-sky-400/20" />
 
       {/* Glow utama */}
-      <div className="absolute left-1/2 top-1/2 size-[55%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-300/20 blur-[65px] dark:bg-cyan-500/15" />
+      <div className="absolute left-1/2 top-1/2 size-[68%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18),transparent_68%)] dark:bg-[radial-gradient(circle,rgba(34,211,238,0.14),transparent_68%)]" />
 
       {/* Label kiri atas */}
       <div className={`absolute left-[2%] top-[14%] hidden items-center gap-2 rounded-xl px-3 py-2 sm:flex ${chipClass}`}>
@@ -254,7 +254,7 @@ export function HeroVisual() {
 
     const observer = new IntersectionObserver(
       ([entry]) => setActive(entry.isIntersecting),
-      { rootMargin: '100px' },
+      { rootMargin: '0px' },
     )
 
     observer.observe(el)
@@ -269,7 +269,7 @@ export function HeroVisual() {
     >
       {/* Background glow */}
       <div
-        className="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.22),rgba(129,140,248,0.10)_45%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.22),rgba(129,140,248,0.10)_45%,transparent_70%)]"
         aria-hidden="true"
       />
 
@@ -295,7 +295,7 @@ export function HeroVisual() {
       {/* Drag instruction */}
       {webgl && !contextLost && (
         <div className="pointer-events-none absolute bottom-0 left-1/2 z-30 -translate-x-1/2">
-          <p className="whitespace-nowrap rounded-full border border-slate-900/10 bg-white/85 px-3.5 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-600 shadow-sm backdrop-blur-xl dark:border-white/12 dark:bg-[#0c1428]/85 dark:text-slate-300 sm:px-4 sm:py-2">
+          <p className="whitespace-nowrap rounded-full border border-slate-900/10 bg-white/92 px-3.5 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-600 shadow-sm dark:border-white/12 dark:bg-[#0c1428]/92 dark:text-slate-300 sm:px-4 sm:py-2">
             ↔ Geser kartu untuk berinteraksi
           </p>
         </div>

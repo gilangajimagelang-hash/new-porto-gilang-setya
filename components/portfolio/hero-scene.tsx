@@ -72,12 +72,12 @@ export default function HeroScene({
         position: [0, 0, compact ? 14.5 : 13],
         fov: 25,
       }}
-      dpr={compact ? [0.8, 1] : [1, 1.5]}
+      dpr={compact ? 1 : [1, 1.35]}
       frameloop={active ? 'always' : 'never'}
       gl={{
         antialias: !compact,
         alpha: true,
-        powerPreference: 'high-performance',
+        powerPreference: compact ? 'default' : 'high-performance',
         stencil: false,
       }}
       onCreated={({ gl }) => {
@@ -142,7 +142,7 @@ export default function HeroScene({
         </Physics>
 
         <Environment
-          resolution={compact ? 64 : 128}
+          resolution={compact ? 32 : 96}
           frames={1}
         >
           <Lightformer
@@ -161,29 +161,33 @@ export default function HeroScene({
             scale={[100, 0.1, 1]}
           />
 
-          <Lightformer
-            intensity={3}
-            color="#ffffff"
-            position={[1, 1, 1]}
-            rotation={[0, 0, Math.PI / 3]}
-            scale={[100, 0.1, 1]}
-          />
+          {!compact && (
+            <>
+              <Lightformer
+                intensity={3}
+                color="#ffffff"
+                position={[1, 1, 1]}
+                rotation={[0, 0, Math.PI / 3]}
+                scale={[100, 0.1, 1]}
+              />
 
-          <Lightformer
-            intensity={3}
-            color="#60a5fa"
-            position={[-10, 0, 14]}
-            rotation={[0, Math.PI / 2, Math.PI / 3]}
-            scale={[100, 10, 1]}
-          />
+              <Lightformer
+                intensity={3}
+                color="#60a5fa"
+                position={[-10, 0, 14]}
+                rotation={[0, Math.PI / 2, Math.PI / 3]}
+                scale={[100, 10, 1]}
+              />
 
-          <Lightformer
-            intensity={2}
-            color="#a5b4fc"
-            position={[5, 2, -5]}
-            rotation={[0, Math.PI / 2, 0]}
-            scale={[50, 5, 1]}
-          />
+              <Lightformer
+                intensity={2}
+                color="#a5b4fc"
+                position={[5, 2, -5]}
+                rotation={[0, Math.PI / 2, 0]}
+                scale={[50, 5, 1]}
+              />
+            </>
+          )}
         </Environment>
       </Suspense>
     </Canvas>

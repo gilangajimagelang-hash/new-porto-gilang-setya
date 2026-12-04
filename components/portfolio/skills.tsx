@@ -5,13 +5,13 @@ import { Reveal, SectionHeading, TiltCard } from './primitives'
 export function Skills() {
   return (
     <section id="skills" className="relative scroll-mt-20 py-20 md:py-28">
-      <div className="pointer-events-none absolute top-1/3 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[160px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute top-1/3 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--primary)_12%,transparent),transparent_68%)]" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
           index="02"
           eyebrow="KEAHLIAN"
-          title={<>Teknologi yang <span className="text-gradient">saya gunakan.</span></>}
-          description="Kumpulan bahasa pemrograman, framework, basis data, dan perangkat pengembangan yang saya pelajari dan terapkan di berbagai proyek."
+          title={<>Keahlian &amp; <span className="text-gradient">Teknologi.</span></>}
+          description="Kemampuan teknis yang saya kuasai dan terapkan dalam pengembangan aplikasi web, backend, serta pengelolaan basis data."
         />
 
         <div className="grid gap-5 sm:grid-cols-2">

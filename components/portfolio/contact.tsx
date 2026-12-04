@@ -64,13 +64,13 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative scroll-mt-20 py-20 md:py-28">
-      <div className="pointer-events-none absolute bottom-0 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-violet/10 blur-[160px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--violet)_12%,transparent),transparent_68%)]" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
           index="05"
           eyebrow="KONTAK"
-          title={<>{'Mari berkolaborasi '}<span className="text-gradient">bersama.</span></>}
-          description="Punya peluang kerja sama, ide proyek, atau sekadar ingin berdiskusi? Silakan kirim pesan melalui formulir atau kontak di bawah."
+          title={<>{'Hubungi '}<span className="text-gradient">Saya.</span></>}
+          description="Untuk keperluan rekrutmen, wawancara kerja, atau pertanyaan terkait proyek, Anda dapat menghubungi saya melalui formulir atau kontak berikut."
         />
 
         <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">

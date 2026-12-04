@@ -183,13 +183,13 @@ function ProjectCard({ project }: { project: Project }) {
           aria-hidden="true"
         />
 
-        <span className="pointer-events-none absolute left-3 top-3 z-[3] rounded-md border border-white/20 bg-black/50 px-2.5 py-1 font-mono text-[10px] tracking-wider text-white/95 backdrop-blur-md">
+        <span className="pointer-events-none absolute left-3 top-3 z-[3] rounded-md border border-white/20 bg-black/65 px-2.5 py-1 font-mono text-[10px] tracking-wider text-white/95">
           PROYEK {project.index}
         </span>
 
         {pending && (
-          <span className="pointer-events-none absolute right-3 top-3 z-[3] rounded-md border border-white/20 bg-black/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-white/85 backdrop-blur-md">
-            Dalam Pengembangan
+          <span className="pointer-events-none absolute right-3 top-3 z-[3] rounded-md border border-white/20 bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-white/85">
+            Studi Kasus
           </span>
         )}
       </div>
@@ -262,7 +262,7 @@ export function Projects() {
               <span className="text-gradient">Pilihan.</span>
             </>
           }
-          description="Kumpulan proyek yang mencerminkan pengalaman saya dalam pengembangan web, pengelolaan basis data, dan perancangan solusi digital."
+          description="Daftar proyek aplikasi web dan basis data yang pernah saya bangun secara mandiri maupun bersama tim."
         />
 
         <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
