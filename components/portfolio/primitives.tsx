@@ -175,14 +175,14 @@ export function TiltCard({
 
   if (!interactive) {
     return (
-      <div className={cn('group relative h-full', className)}>
+      <div className={cn('group relative h-full w-full min-w-0', className)}>
         {children}
       </div>
     )
   }
 
   return (
-    <div className="[perspective:1000px]">
+    <div className="w-full min-w-0 [perspective:1000px]">
       <motion.div
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
@@ -191,7 +191,7 @@ export function TiltCard({
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className={cn('group relative h-full', className)}
+        className={cn('group relative h-full w-full min-w-0', className)}
       >
         <motion.div
           aria-hidden="true"

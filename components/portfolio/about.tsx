@@ -255,12 +255,12 @@ export function About() {
             </div>
           </Reveal>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {facts.map((fact, i) => (
               <Reveal
                 key={fact.number}
                 delay={0.08 * i}
-                className="h-full"
+                className="h-full min-w-0"
               >
                 <TiltCard className="glass group h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35">
                   <div className="flex items-center justify-between">

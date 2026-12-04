@@ -63,7 +63,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative scroll-mt-20 py-20 md:py-28">
+    <section id="contact" className="relative scroll-mt-20 overflow-hidden py-20 md:py-28">
       <div className="pointer-events-none absolute bottom-0 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--violet)_12%,transparent),transparent_68%)]" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -73,8 +73,8 @@ export function Contact() {
           description="Untuk keperluan rekrutmen, wawancara kerja, atau pertanyaan terkait proyek, Anda dapat menghubungi saya melalui formulir atau kontak berikut."
         />
 
-        <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
-          <Reveal>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
+          <Reveal className="min-w-0">
             <ul className="flex flex-col gap-3">
               {links.map((link) => (
                 <li key={link.label}>
@@ -96,9 +96,9 @@ export function Contact() {
             </ul>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="min-w-0">
             <form onSubmit={handleSubmit} className="glass rounded-3xl p-5 sm:p-6 md:p-8">
-              <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                 <div>
                   <label htmlFor="name" className="mb-2 block text-sm font-medium text-muted-foreground">Nama</label>
                   <input id="name" name="name" required maxLength={100} autoComplete="name" placeholder="Nama lengkap Anda" className={fieldClass} />

@@ -12,7 +12,7 @@ export function Education() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <section id="experience" className="relative scroll-mt-20 py-20 md:py-28">
+    <section id="experience" className="relative scroll-mt-20 overflow-hidden py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
           index="04"

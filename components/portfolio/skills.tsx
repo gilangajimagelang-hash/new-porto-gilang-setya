@@ -4,7 +4,7 @@ import { Reveal, SectionHeading, TiltCard } from './primitives'
 
 export function Skills() {
   return (
-    <section id="skills" className="relative scroll-mt-20 py-20 md:py-28">
+    <section id="skills" className="relative scroll-mt-20 overflow-hidden py-20 md:py-28">
       <div className="pointer-events-none absolute top-1/3 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--primary)_12%,transparent),transparent_68%)]" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -14,12 +14,12 @@ export function Skills() {
           description="Kemampuan teknis yang saya kuasai dan terapkan dalam pengembangan aplikasi web, backend, serta pengelolaan basis data."
         />
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {skillGroups.map((group, i) => (
-            <Reveal key={group.title} delay={0.08 * i} className="h-full">
+            <Reveal key={group.title} delay={0.08 * i} className="h-full min-w-0">
               <TiltCard className="glass rounded-3xl p-5 sm:p-6 md:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
+                <div className="flex min-w-0 items-start justify-between gap-4">
+                  <div className="min-w-0">
                     <h3 className="text-lg font-semibold text-foreground sm:text-xl">{group.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
                   </div>

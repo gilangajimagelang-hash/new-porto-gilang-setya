@@ -169,9 +169,9 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <TiltCard
       intensity={3}
-      className="glass group flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/35"
+      className="glass group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/35"
     >
-      <div className="relative m-3 aspect-[16/10] overflow-hidden rounded-2xl bg-slate-900/5 dark:bg-white/[0.04]">
+      <div className="relative m-3 aspect-[16/10] w-[calc(100%-1.5rem)] overflow-hidden rounded-2xl bg-slate-900/5 dark:bg-white/[0.04]">
         <ProjectImage
           src={project.image}
           alt={`Preview of ${project.title}`}
@@ -194,9 +194,9 @@ function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pb-5 pt-2 sm:px-6 sm:pb-6">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl">
+      <div className="flex min-w-0 flex-1 flex-col px-5 pb-5 pt-2 sm:px-6 sm:pb-6">
+        <div className="flex min-w-0 items-start justify-between gap-3">
+          <h3 className="min-w-0 break-words text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl">
             {project.title}
           </h3>
 
@@ -250,7 +250,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-20 py-20 md:py-28"
+      className="relative scroll-mt-20 overflow-x-clip py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -265,12 +265,12 @@ export function Projects() {
           description="Daftar proyek aplikasi web dan basis data yang pernah saya bangun secara mandiri maupun bersama tim."
         />
 
-        <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {projects.map((project, index) => (
             <Reveal
               key={project.id}
               delay={0.08 * index}
-              className="h-full"
+              className="h-full min-w-0"
             >
               <ProjectCard project={project} />
             </Reveal>
