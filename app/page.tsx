@@ -17,36 +17,13 @@ export default function Page() {
 
       <Navbar />
 
-      <main className="w-full overflow-x-hidden">
-        {/* Bagian pembuka */}
-        <section id="beranda" className="w-full">
-          <Hero />
-        </section>
-
-        {/* Tentang saya */}
-        <section id="tentang" className="w-full scroll-mt-20">
-          <About />
-        </section>
-
-        {/* Keahlian */}
-        <section id="keahlian" className="w-full scroll-mt-20">
-          <Skills />
-        </section>
-
-        {/* Proyek */}
-        <section id="proyek" className="w-full scroll-mt-20">
-          <Projects />
-        </section>
-
-        {/* Pendidikan */}
-        <section id="pendidikan" className="w-full scroll-mt-20">
-          <Education />
-        </section>
-
-        {/* Kontak */}
-        <section id="kontak" className="w-full scroll-mt-20">
-          <Contact />
-        </section>
+      <main className="w-full overflow-x-clip">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Education />
+        <Contact />
       </main>
 
       <Footer />

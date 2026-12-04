@@ -15,6 +15,7 @@ export const navItems = [
   { label: 'Tentang Saya', href: '#about' },
   { label: 'Keahlian', href: '#skills' },
   { label: 'Proyek', href: '#projects' },
+  { label: 'Pendidikan', href: '#experience' },
   { label: 'Kontak', href: '#contact' },
 ] as const
 

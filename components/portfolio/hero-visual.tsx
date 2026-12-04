@@ -4,10 +4,12 @@
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import {
+  Component,
   useEffect,
   useRef,
   useState,
   useSyncExternalStore,
+  type ReactNode,
 } from 'react'
 import { useReducedMotion } from 'motion/react'
 import {
@@ -28,6 +30,24 @@ const HeroScene = dynamic(() => import('./hero-scene'), {
    FALLBACK ID CARD
 ========================================= */
 
+class SceneErrorBoundary extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback
+    }
+    return this.props.children
+  }
+}
+
 function FallbackOrb() {
   return (
     <div
@@ -35,21 +55,15 @@ function FallbackOrb() {
       aria-hidden="true"
     >
       {/* Lanyard */}
-      <div className="relative h-[25%] w-6 overflow-hidden rounded-b-md shadow-[0_4px_18px_rgba(37,99,235,0.15)]">
-        <Image
-          src="/images/lanyard-strap.png"
-          alt=""
-          fill
-          className="object-cover object-top"
-          priority
-        />
+      <div className="relative h-[25%] w-6 overflow-hidden rounded-b-md bg-gradient-to-b from-slate-800 via-blue-900 to-blue-700 shadow-[0_4px_18px_rgba(37,99,235,0.2)]">
+        <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-sky-300/35" />
       </div>
 
       {/* Pengait */}
-      <div className="z-10 -mt-1 size-5 rounded-full border-[4px] border-slate-300 bg-slate-100 shadow-md" />
+      <div className="z-10 -mt-1 size-5 rounded-full border-[4px] border-slate-300 bg-slate-100 shadow-md dark:border-slate-500 dark:bg-slate-800" />
 
       {/* ID Card */}
-      <div className="relative mt-1 aspect-[0.625] h-[58%] -rotate-3 overflow-hidden rounded-xl border border-white bg-white p-1.5 shadow-[0_25px_70px_rgba(15,23,42,0.2),0_0_45px_rgba(59,130,246,0.12)]">
+      <div className="relative mt-1 aspect-[0.625] h-[58%] -rotate-3 overflow-hidden rounded-xl border border-white/80 bg-white p-1.5 shadow-[0_25px_70px_rgba(15,23,42,0.2),0_0_45px_rgba(59,130,246,0.12)] dark:border-white/20 dark:bg-slate-900">
         <Image
           src="/images/name-card.jpg"
           alt="Developer identity card"
@@ -101,104 +115,107 @@ function subscribeCompact(cb: () => void) {
 ========================================= */
 
 function FloatingTechElements({ compact }: { compact: boolean }) {
+  const chipClass =
+    'border border-slate-900/10 bg-white/85 shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/12 dark:bg-[#0c1428]/80 dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
+
   return (
     <div
       className="pointer-events-none absolute inset-0 z-20"
       aria-hidden="true"
     >
       {/* Orbit luar */}
-      <div className="absolute left-1/2 top-1/2 aspect-square w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-200/50" />
+      <div className="absolute left-1/2 top-1/2 aspect-square w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-300/40 dark:border-cyan-400/15" />
 
       {/* Orbit dalam */}
-      <div className="absolute left-1/2 top-1/2 aspect-square w-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-sky-200/60" />
+      <div className="absolute left-1/2 top-1/2 aspect-square w-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-sky-300/50 dark:border-sky-400/20" />
 
       {/* Glow utama */}
-      <div className="absolute left-1/2 top-1/2 size-[55%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-300/20 blur-[65px]" />
+      <div className="absolute left-1/2 top-1/2 size-[55%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-300/20 blur-[65px] dark:bg-cyan-500/15" />
 
       {/* Label kiri atas */}
-      <div className="absolute left-[2%] top-[15%] flex items-center gap-2 rounded-xl border border-white/80 bg-white/85 px-3 py-2 shadow-[0_8px_30px_rgba(15,23,42,0.07)] backdrop-blur-xl">
-        <div className="flex size-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+      <div className={`absolute left-[2%] top-[14%] hidden items-center gap-2 rounded-xl px-3 py-2 sm:flex ${chipClass}`}>
+        <div className="flex size-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-cyan-400/10 dark:text-cyan-400">
           <Code2 size={17} />
         </div>
         <div>
-          <p className="text-[9px] font-bold tracking-[0.15em] text-slate-400">
+          <p className="text-[9px] font-bold tracking-[0.15em] text-slate-400 dark:text-slate-400">
             SPECIALIZATION
           </p>
-          <p className="text-xs font-semibold text-slate-800">
+          <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
             Programming
           </p>
         </div>
       </div>
 
       {/* Panel kanan atas */}
-      <div className="absolute right-[1%] top-[25%] rounded-xl border border-white/80 bg-white/85 px-3 py-2.5 shadow-[0_8px_30px_rgba(15,23,42,0.07)] backdrop-blur-xl">
-        <div className="mb-1 flex items-center gap-2">
+      <div className={`absolute right-[1%] top-[24%] rounded-xl px-2.5 py-2 sm:px-3 sm:py-2.5 ${chipClass}`}>
+        <div className="mb-1 flex items-center gap-1.5 sm:gap-2">
           <span className="size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
-          <span className="text-[9px] font-bold tracking-wider text-slate-500">
+          <span className="text-[8px] font-bold tracking-wider text-slate-500 dark:text-slate-400 sm:text-[9px]">
             CURRENT STATUS
           </span>
         </div>
-        <p className="text-xs font-bold text-slate-800">
+        <p className="text-[11px] font-bold text-slate-800 dark:text-slate-100 sm:text-xs">
           Learning & Building
         </p>
       </div>
 
       {/* Kartu teknologi kiri bawah */}
-      <div className="absolute bottom-[18%] left-[3%] flex items-center gap-2 rounded-xl border border-white/80 bg-white/90 p-2.5 shadow-[0_8px_30px_rgba(15,23,42,0.07)] backdrop-blur-xl">
-        <div className="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-          <Database size={19} />
+      <div className={`absolute bottom-[18%] left-[2%] flex items-center gap-2 rounded-xl p-2 sm:left-[3%] sm:p-2.5 ${chipClass}`}>
+        <div className="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-300 sm:size-9">
+          <Database size={17} />
         </div>
         <div>
-          <p className="text-[9px] font-bold tracking-wider text-slate-400">
+          <p className="text-[8px] font-bold tracking-wider text-slate-400 sm:text-[9px]">
             DATABASE
           </p>
-          <p className="text-xs font-bold text-slate-800">
+          <p className="text-[11px] font-bold text-slate-800 dark:text-slate-100 sm:text-xs">
             Data & SQL
           </p>
         </div>
       </div>
 
       {/* Kartu kanan bawah */}
-      <div className="absolute bottom-[13%] right-[2%] flex items-center gap-2 rounded-xl border border-white/80 bg-white/90 p-2.5 shadow-[0_8px_30px_rgba(15,23,42,0.07)] backdrop-blur-xl">
-        <div className="flex size-9 items-center justify-center rounded-lg bg-slate-100 text-slate-800">
+      <div className={`absolute bottom-[13%] right-[2%] hidden items-center gap-2 rounded-xl p-2.5 sm:flex ${chipClass}`}>
+        <div className="flex size-9 items-center justify-center rounded-lg bg-slate-100 text-slate-800 dark:bg-white/10 dark:text-slate-100">
           <Code2 size={19} />
         </div>
         <div>
           <p className="text-[9px] font-bold tracking-wider text-slate-400">
             DEVELOPMENT
           </p>
-          <p className="text-xs font-bold text-slate-800">
+          <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
             GitHub Projects
           </p>
         </div>
       </div>
 
       {/* Floating icon kiri */}
-      <div className="absolute left-[14%] top-[43%] flex size-11 items-center justify-center rounded-2xl border border-white/80 bg-white/90 text-blue-600 shadow-lg shadow-blue-900/5">
+      <div className={`absolute left-[14%] top-[43%] hidden size-11 items-center justify-center rounded-2xl text-blue-600 dark:text-cyan-400 sm:flex ${chipClass}`}>
         <Terminal size={20} />
       </div>
 
       {/* Floating icon kanan */}
-      <div className="absolute right-[13%] top-[53%] flex size-11 items-center justify-center rounded-2xl border border-white/80 bg-white/90 text-sky-600 shadow-lg shadow-blue-900/5">
+      <div className={`absolute right-[13%] top-[53%] hidden size-11 items-center justify-center rounded-2xl text-sky-600 dark:text-sky-300 sm:flex ${chipClass}`}>
         <Globe2 size={20} />
       </div>
 
       {/* Sparkles */}
       <Sparkles
-        className="absolute right-[20%] top-[12%] text-blue-400"
-        size={20}
+        className="absolute right-[20%] top-[12%] text-blue-400 dark:text-cyan-400/80"
+        size={18}
       />
 
       <Sparkles
-        className="absolute bottom-[30%] left-[19%] text-sky-400"
-        size={15}
+        className="absolute bottom-[30%] left-[19%] text-sky-400 dark:text-indigo-400/80"
+        size={14}
       />
 
       {/* Tech badge */}
       {!compact && (
-        <div className="absolute bottom-[3%] left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-4 py-2 shadow-sm backdrop-blur-xl">
-          <Layers3 size={14} className="text-blue-600" />
-          <span className="whitespace-nowrap text-[9px] font-bold tracking-[0.2em] text-slate-500">
+        <div className={`absolute bottom-[3%] left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 ${chipClass}`}>
+          <Layers3 size={14} className="text-blue-600 dark:text-cyan-400" />
+          <span className="whitespace-nowrap text-[9px] font-bold tracking-[0.2em] text-slate-500 dark:text-slate-300">
             DESIGN · CODE · INNOVATE
           </span>
         </div>
@@ -248,7 +265,7 @@ export function HeroVisual() {
   return (
     <div
       ref={wrapper}
-      className="relative isolate size-full min-h-[420px] overflow-visible"
+      className="relative isolate size-full overflow-visible"
     >
       {/* Background glow */}
       <div
@@ -260,14 +277,16 @@ export function HeroVisual() {
       <FloatingTechElements compact={compact} />
 
       {/* 3D ID Card */}
-      <div className="absolute inset-[5%] z-10">
+      <div className="absolute inset-[4%] z-10 sm:inset-[5%]">
         {webgl && !contextLost ? (
-          <HeroScene
-            reducedMotion={reducedMotion}
-            compact={compact}
-            active={active}
-            onContextLost={() => setContextLost(true)}
-          />
+          <SceneErrorBoundary fallback={<FallbackOrb />}>
+            <HeroScene
+              reducedMotion={reducedMotion}
+              compact={compact}
+              active={active}
+              onContextLost={() => setContextLost(true)}
+            />
+          </SceneErrorBoundary>
         ) : (
           <FallbackOrb />
         )}
@@ -275,9 +294,9 @@ export function HeroVisual() {
 
       {/* Drag instruction */}
       {webgl && !contextLost && (
-        <div className="pointer-events-none absolute bottom-[-1%] left-1/2 z-30 -translate-x-1/2">
-          <p className="whitespace-nowrap rounded-full border border-blue-100 bg-white/85 px-4 py-2 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-500 shadow-sm backdrop-blur-xl">
-            ↔ Drag the card to interact
+        <div className="pointer-events-none absolute bottom-0 left-1/2 z-30 -translate-x-1/2">
+          <p className="whitespace-nowrap rounded-full border border-slate-900/10 bg-white/85 px-3.5 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-600 shadow-sm backdrop-blur-xl dark:border-white/12 dark:bg-[#0c1428]/85 dark:text-slate-300 sm:px-4 sm:py-2">
+            ↔ Geser kartu untuk berinteraksi
           </p>
         </div>
       )}

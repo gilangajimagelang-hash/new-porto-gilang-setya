@@ -30,7 +30,7 @@ export function Loader() {
             >
               GILANG
             </motion.span>
-            <div className="h-px w-40 overflow-hidden bg-white/10">
+            <div className="h-px w-40 overflow-hidden bg-slate-900/10 dark:bg-white/10">
               <motion.div
                 className="h-full bg-gradient-to-r from-primary via-neon to-violet"
                 initial={{ x: '-100%' }}

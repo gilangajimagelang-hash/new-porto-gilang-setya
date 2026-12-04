@@ -17,9 +17,9 @@ const code = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Gilang — Web Developer & Creative Technologist',
+  title: 'Gilang Setya Adji — Web Developer & Informatics Student',
   description:
-    'Portfolio of Gilang, an Informatics Engineering student building modern web experiences, database systems, and interactive interfaces.',
+    'Portfolio Gilang Setya Adji, mahasiswa Teknik Informatika yang membangun pengalaman web modern, sistem basis data, dan antarmuka interaktif.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -33,7 +33,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark light',
-  themeColor: '#050505',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f1f5f9' },
+    { media: '(prefers-color-scheme: dark)', color: '#060913' },
+  ],
 }
 
 export default function RootLayout({
@@ -43,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${display.variable} ${code.variable}`}
       suppressHydrationWarning
     >

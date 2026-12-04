@@ -28,7 +28,7 @@ const links = [
 ]
 
 const fieldClass =
-  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-neon/60 focus:ring-2 focus:ring-neon/20'
+  'w-full rounded-xl border border-slate-900/12 bg-white/85 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-primary/60 focus:ring-2 focus:ring-primary/20 dark:border-white/10 dark:bg-white/[0.04] dark:focus:border-neon/60 dark:focus:ring-neon/20'
 
 export function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -63,17 +63,17 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative scroll-mt-20 py-24 md:py-32">
+    <section id="contact" className="relative scroll-mt-20 py-20 md:py-28">
       <div className="pointer-events-none absolute bottom-0 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-violet/10 blur-[160px]" aria-hidden="true" />
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
           index="05"
-          eyebrow="Contact"
-          title={<>{"Let's build something "}<span className="text-gradient">together.</span></>}
-          description="Have an opportunity, a project idea, or just want to say hi? My inbox is open."
+          eyebrow="KONTAK"
+          title={<>{'Mari berkolaborasi '}<span className="text-gradient">bersama.</span></>}
+          description="Punya peluang kerja sama, ide proyek, atau sekadar ingin berdiskusi? Silakan kirim pesan melalui formulir atau kontak di bawah."
         />
 
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
           <Reveal>
             <ul className="flex flex-col gap-3">
               {links.map((link) => (
@@ -82,14 +82,14 @@ export function Contact() {
                     href={link.href}
                     target={link.href.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noopener noreferrer"
-                    className="glass group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-neon/40"
+                    className="glass group flex items-center gap-4 rounded-2xl p-4 transition-colors hover:border-neon/40 sm:p-5"
                   >
-                    <span className="flex size-11 items-center justify-center rounded-xl bg-white/5 text-neon">{link.icon}</span>
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:bg-white/5 dark:text-neon">{link.icon}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-mono text-xs uppercase tracking-widest text-muted-foreground">{link.label}</span>
-                      <span className="block truncate">{link.value}</span>
+                      <span className="block truncate text-sm font-medium text-foreground sm:text-base">{link.value}</span>
                     </span>
-                    <ArrowUpRight className="size-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neon" aria-hidden="true" />
+                    <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neon" aria-hidden="true" />
                   </a>
                 </li>
               ))}
@@ -97,20 +97,20 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <form onSubmit={handleSubmit} className="glass rounded-3xl p-6 md:p-8">
-              <div className="grid gap-5 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="glass rounded-3xl p-5 sm:p-6 md:p-8">
+              <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
                 <div>
-                  <label htmlFor="name" className="mb-2 block text-sm text-muted-foreground">Name</label>
-                  <input id="name" name="name" required maxLength={100} autoComplete="name" placeholder="Your name" className={fieldClass} />
+                  <label htmlFor="name" className="mb-2 block text-sm font-medium text-muted-foreground">Nama</label>
+                  <input id="name" name="name" required maxLength={100} autoComplete="name" placeholder="Nama lengkap Anda" className={fieldClass} />
                 </div>
                 <div>
-                  <label htmlFor="email" className="mb-2 block text-sm text-muted-foreground">Email</label>
-                  <input id="email" name="email" type="email" required maxLength={200} autoComplete="email" placeholder="you@example.com" className={fieldClass} />
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-muted-foreground">Email</label>
+                  <input id="email" name="email" type="email" required maxLength={200} autoComplete="email" placeholder="nama@email.com" className={fieldClass} />
                 </div>
               </div>
-              <div className="mt-5">
-                <label htmlFor="message" className="mb-2 block text-sm text-muted-foreground">Message</label>
-                <textarea id="message" name="message" required rows={5} maxLength={2000} placeholder="Tell me about your idea..." className={`${fieldClass} resize-none`} />
+              <div className="mt-4 sm:mt-5">
+                <label htmlFor="message" className="mb-2 block text-sm font-medium text-muted-foreground">Pesan</label>
+                <textarea id="message" name="message" required rows={5} maxLength={2000} placeholder="Ceritakan ide atau kebutuhan Anda..." className={`${fieldClass} resize-none`} />
               </div>
               <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs leading-relaxed text-muted-foreground">
@@ -122,9 +122,9 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-neon px-6 py-3 text-sm font-semibold text-background shadow-[0_0_30px_rgb(34_211_238/0.3)] transition-shadow hover:shadow-[0_0_50px_rgb(34_211_238/0.5)] disabled:opacity-50"
+                  className="group inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-neon px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_28px_rgb(37_99_235/0.25)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgb(37_99_235/0.35)] disabled:opacity-50 dark:text-slate-950 dark:shadow-[0_8px_28px_rgb(34_211_238/0.28)] dark:hover:shadow-[0_12px_40px_rgb(34_211_238/0.45)] sm:w-auto sm:rounded-full sm:py-3"
                 >
-                  {status === 'sending' ? 'Sending...' : 'Send Message'}
+                  {status === 'sending' ? 'Mengirim...' : 'Kirim Pesan'}
                   <Send className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </button>
               </div>

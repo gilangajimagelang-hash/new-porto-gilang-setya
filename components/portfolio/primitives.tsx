@@ -65,24 +65,24 @@ export function SectionHeading({
   description?: string
 }) {
   return (
-    <Reveal className="mb-14 max-w-2xl md:mb-20">
-      <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-neon">
+    <Reveal className="mb-10 max-w-2xl sm:mb-14 md:mb-16">
+      <p className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-neon sm:text-xs sm:tracking-[0.3em]">
         <span className="text-muted-foreground">{index}</span>
 
         <span
-          className="h-px w-10 bg-gradient-to-r from-neon to-transparent shadow-[0_0_8px_rgb(34_211_238/0.8)]"
+          className="h-px w-8 bg-gradient-to-r from-neon to-transparent shadow-[0_0_8px_rgb(34_211_238/0.7)] sm:w-10"
           aria-hidden="true"
         />
 
         {eyebrow}
       </p>
 
-      <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tighter md:text-6xl">
+      <h2 className="text-balance text-3xl font-semibold leading-[1.08] tracking-tighter sm:text-4xl md:text-5xl lg:text-[3.4rem]">
         {title}
       </h2>
 
       {description ? (
-        <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+        <p className="mt-4 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
           {description}
         </p>
       ) : null}
