@@ -581,3 +581,20 @@
     font-size: 2.15rem;
   }
 }
+
+/* =========================================
+   PRINT (ATS CV EXPORT)
+   ========================================= */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+}

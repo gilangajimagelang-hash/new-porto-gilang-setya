@@ -18,7 +18,7 @@ export function Loader() {
           key="loader"
           role="status"
           aria-label="Loading portfolio"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-background"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-background print:hidden"
           exit={{ opacity: 0, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } }}
         >
           <div className="flex flex-col items-center gap-5">

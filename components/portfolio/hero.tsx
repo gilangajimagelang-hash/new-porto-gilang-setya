@@ -5,8 +5,9 @@ import {
   motion,
   AnimatePresence,
 } from 'motion/react'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { CvModal } from './cv-modal'
 import { HeroVisual } from './hero-visual'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -21,6 +22,7 @@ const rotatingTexts = [
 
 export function Hero() {
   const [activeText, setActiveText] = useState(0)
+  const [cvOpen, setCvOpen] = useState(false)
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -133,19 +135,28 @@ export function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.28, ease }}
-            className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start"
+            className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:justify-start"
           >
             <a
               href="#projects"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(37,99,235,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(37,99,235,0.38)] dark:from-cyan-400 dark:to-sky-500 dark:text-slate-950 dark:shadow-[0_10px_28px_rgba(34,211,238,0.25)] dark:hover:shadow-[0_14px_36px_rgba(34,211,238,0.4)]"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-5 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(37,99,235,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(37,99,235,0.38)] dark:from-cyan-400 dark:to-sky-500 dark:text-slate-950 dark:shadow-[0_10px_28px_rgba(34,211,238,0.25)] dark:hover:shadow-[0_14px_36px_rgba(34,211,238,0.4)]"
             >
               Lihat Proyek Saya
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
+            <button
+              type="button"
+              onClick={() => setCvOpen(true)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-900/12 bg-white/90 px-5 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500/40 hover:text-blue-600 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-cyan-400/50 dark:hover:bg-white/[0.09] dark:hover:text-cyan-300"
+            >
+              <FileText className="size-4" aria-hidden="true" />
+              Lihat CV / PDF
+            </button>
+
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-slate-900/12 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500/40 hover:text-blue-600 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-cyan-400/50 dark:hover:bg-white/[0.09] dark:hover:text-cyan-300"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-900/12 bg-white/70 px-5 py-3.5 text-sm font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500/40 hover:text-blue-600 dark:border-white/12 dark:bg-transparent dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300"
             >
               Hubungi Saya
             </a>
@@ -198,6 +209,8 @@ export function Hero() {
         Gulir untuk menjelajah
         <ArrowDown className="size-4 animate-bounce motion-reduce:animate-none" />
       </a>
+
+      <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />
     </section>
   )
 }

@@ -17,7 +17,7 @@ export default function Page() {
 
       <Navbar />
 
-      <main className="w-full overflow-x-clip">
+      <main className="w-full overflow-x-clip print:hidden">
         <Hero />
         <About />
         <Skills />
